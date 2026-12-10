@@ -129,3 +129,5 @@ var ctx=null,started=false;function startAmbience(){if(started)return;try{var AC
  ['pointerdown','keydown','touchstart'].forEach(type=>document.addEventListener(type,startMusic,{once:true,passive:true}));
 })();
 </script>
+
+<script>(function(){var s=document.getElementById('siteLanguage'),previous=window.tell;if(!s||typeof previous!=='function')return;var names={hi:'Hindi',mr:'Marathi',kn:'Kannada'};window.tell=function(text,guide,button,onDone){var code=s.value;if(code!=='en'){var voices=window.speechSynthesis?window.speechSynthesis.getVoices():[],ok=voices.some(function(v){return (v.lang||'').toLowerCase().indexOf(code+'-')===0});if(!ok){if(typeof stopTour==='function'&&tourActive)stopTour(false);if(typeof toast==='function')toast('No '+names[code]+' text-to-speech voice is installed on this device. The tour has stopped so it will not skip ahead.');return}}return previous(text,guide,button,onDone)}})();</script>
